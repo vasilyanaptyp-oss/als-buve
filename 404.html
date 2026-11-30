@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="lv"><head><meta charset="utf-8">
+<title>ALS BŪVE</title>
+<meta name="robots" content="noindex">
+<script>
+(function(){
+  var p = location.pathname.toLowerCase().replace(/\/+$/, '');
+  var lv = {'kontakti':'/kontakti.html','pakalpojumi':'/pakalpojumi.html','par-mums':'/par-mums.html','musu-darbi':'/musu-darbi.html','darbi':'/musu-darbi.html','projekti':'/musu-darbi.html'};
+  var to = '/';
+  var m = p.match(/^\/(lv|ru)(\/([^\/.]+))?/);
+  if (m) {
+    var slug = m[3] || '';
+    if (m[1] === 'ru') { to = '/ru/index.html'; }
+    else if (lv[slug]) { to = lv[slug]; }
+  } else {
+    var s = p.split('/').pop().replace(/\.html?$/, '');
+    if (lv[s]) to = lv[s];
+  }
+  location.replace(to);
+})();
+</script>
+</head><body><p><a href="/">www.alsbuve.lv</a></p></body></html>
